@@ -1,0 +1,15 @@
+Issue / action,Visits affected,Patients affected
+Missing family history -> 'None recorded',1990,99
+Provider imputed (patient / coverage rate / Uninsured),1907,128
+Rating 6 set to missing (outside 1-5),719,372
+Profession harmonised (mode / minors -> Student),114,6
+Age > 100 corrected (-100),103,5
+Missing age imputed from patient,56,53
+Missing coverage = price x contract rate,49,33
+Missing education imputed from patient,29,2
+Income with extra digits set to missing,21,10
+Gender harmonised to patient mode,10,5
+Duration > IQR fence -> department median,10,10
+"Price > £1,000 corrected (/100)",7,7
+Coverage > price corrected to contract rate,6,6
+Marital status harmonised to patient mode,5,4

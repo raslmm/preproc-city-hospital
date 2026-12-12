@@ -1,0 +1,41 @@
+Feature,Family,Definition,Calculation,Data type
+Patient_ID,Key,Unique patient identifier,Patient ID from the raw file (one row per patient),int64
+Age,Demographic,Age in years,"Patient age; values > 100 corrected by -100, missing values filled from the patient's other visits",int64
+Gender,Demographic,"Gender (Male, Female, Other)",Most frequent value over the patient's visits,str
+City,Demographic,City of residence,City of Residence (constant per patient),str
+Profession,Socio-economic,Profession,Most frequent value; patients under 18 with an adult profession set to Student,str
+Education_Level,Socio-economic,Highest education level,Most frequent non-missing value over the patient's visits,str
+Marital_Status,Demographic,Marital status,Most frequent value over the patient's visits,str
+Insurance_Provider,Socio-economic,Insurance provider (Provider A-D or Uninsured),"Patient's provider; never recorded -> inferred from coverage rate, else Uninsured",str
+Family_History,Demographic,Disease in the family history,"Recorded condition; ""None recorded"" if blank on every visit",str
+Annual_Income,Socio-economic,Approximate annual income (£),Median of the patient's valid income readings (readings > 5x the patient median removed),float64
+Age_Group,Demographic,Age band,"Age binned into 0-17, 18-34, 35-64, 65+",category
+Is_Insured,Socio-economic,1 if the patient has an insurance provider,"Insurance_Provider != ""Uninsured""",int64
+Has_Family_History,Demographic,1 if a family disease is recorded,"Family_History != ""None recorded""",int64
+Total_Visits,Visit behaviour,"Number of consultations, Jan-Jun 2024",Count of the patient's visits after removing duplicates,int64
+Distinct_Departments,Visit behaviour,Number of different departments visited,Count of distinct Department values,int64
+Most_Frequent_Department,Visit behaviour,Department visited most often,Mode of Department (ties: alphabetical first),str
+Emergency_Visits,Visit behaviour,Number of Emergency consultations,Count of visits with Department == Emergency,int64
+Avg_Consultation_Duration,Visit behaviour,Mean consultation length (min),Mean of cleaned Consultation Duration,float64
+Total_Consultation_Duration,Visit behaviour,Total consultation time (min),Sum of cleaned Consultation Duration,float64
+Most_Frequent_Department_Share,Visit behaviour,Concentration of care in one department,Visits to the most frequent department / Total_Visits,float64
+Total_Price,Financial,Total amount billed (£),Sum of cleaned Consultation Price,float64
+Avg_Price,Financial,Mean price per consultation (£),Mean of cleaned Consultation Price,float64
+Total_Insurance_Coverage,Financial,Total paid by insurance (£),Sum of cleaned Insurance Coverage,float64
+Avg_Insurance_Coverage,Financial,Mean insurance payment per consultation (£),Mean of cleaned Insurance Coverage,float64
+Total_Out_of_Pocket,Financial,Total paid by the patient (£),Sum of (Consultation Price - Insurance Coverage),float64
+Avg_Out_of_Pocket,Financial,Mean patient payment per consultation (£),Mean of (Consultation Price - Insurance Coverage),float64
+Coverage_Rate,Financial,Share of the bill paid by insurance,Total_Insurance_Coverage / Total_Price (out-of-pocket share = 1 - Coverage_Rate),float64
+Avg_Satisfaction,Satisfaction,Mean rating (1-5),Mean of valid Satisfaction Level (ratings of 6 excluded),float64
+Min_Satisfaction,Satisfaction,Lowest rating given,Minimum of valid Satisfaction Level,int64
+Max_Satisfaction,Satisfaction,Highest rating given,Maximum of valid Satisfaction Level,int64
+Rated_Visits,Satisfaction,Number of visits with a valid rating,Count of non-missing Satisfaction Level,int64
+Share_Low_Ratings,Satisfaction,Share of low ratings,Valid ratings <= 2 / Rated_Visits,float64
+First_Visit_Date,Recency & activity,Date of first consultation,Minimum Visit Date,object
+Last_Visit_Date,Recency & activity,Date of last consultation,Maximum Visit Date,object
+Days_Since_First_Visit,Recency & activity,Days from first visit to 1 July 2024,"2024-07-01 - First_Visit_Date, in days",int64
+Days_Since_Last_Visit,Recency & activity,Days from last visit to 1 July 2024 (recency),"2024-07-01 - Last_Visit_Date, in days",int64
+Visit_Span_Days,Recency & activity,Days between first and last visit,"Last_Visit_Date - First_Visit_Date, in days",int64
+Avg_Days_Between_Visits,Recency & activity,Mean gap between consecutive visits (days),Visit_Span_Days / (Total_Visits - 1),float64
+Visits_Per_Month,Recency & activity,Average visits per month while the patient is active,"Total_Visits / (Days_Since_First_Visit / 30.4375), i.e. per month between first visit and 1 July 2024",float64
+Corrected_Visits,Data quality,Visits with at least one cleaning correction,Count of the patient's visits flagged in Part A,int64
